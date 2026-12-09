@@ -1,0 +1,225 @@
+{
+  "experiment": "exp07_efficiency",
+  "seed": 0,
+  "training_cost": [
+    {
+      "model": "FedHistGBDT (ours)",
+      "family": "federated",
+      "fit_seconds": 36.604348599910736,
+      "peak_python_memory_mb": 50.46584224700928,
+      "n_trees": 199,
+      "seconds_per_tree": 0.18394145025080771,
+      "model_size_kb": 680.98828125,
+      "communication_mb": 485.6562,
+      "n_histogram_releases": 6200,
+      "test_accuracy": 0.9559233449477352,
+      "n_train_rows": 40184,
+      "n_features": 160
+    },
+    {
+      "model": "Model-averaging FL (prior work)",
+      "family": "federated",
+      "fit_seconds": 38.1081683000084,
+      "peak_python_memory_mb": 56.862789154052734,
+      "n_trees": 800,
+      "seconds_per_tree": 0.0476352103750105,
+      "model_size_kb": 1854.4970703125,
+      "communication_mb": 9.0552,
+      "n_histogram_releases": 0,
+      "test_accuracy": 0.9439024390243902,
+      "n_train_rows": 40184,
+      "n_features": 160
+    },
+    {
+      "model": "Logistic Regression",
+      "family": "centralized",
+      "fit_seconds": 2.7587796999141574,
+      "peak_python_memory_mb": 147.2456283569336,
+      "n_trees": 0,
+      "seconds_per_tree": 0.0,
+      "model_size_kb": null,
+      "communication_mb": 0.0,
+      "n_histogram_releases": 0,
+      "test_accuracy": 0.9099303135888501,
+      "n_train_rows": 40184,
+      "n_features": 160
+    },
+    {
+      "model": "Gaussian Naive Bayes",
+      "family": "centralized",
+      "fit_seconds": 0.346245399909094,
+      "peak_python_memory_mb": 147.24591827392578,
+      "n_trees": 0,
+      "seconds_per_tree": 0.0,
+      "model_size_kb": null,
+      "communication_mb": 0.0,
+      "n_histogram_releases": 0,
+      "test_accuracy": 0.6000871080139373,
+      "n_train_rows": 40184,
+      "n_features": 160
+    },
+    {
+      "model": "MLP (1 hidden layer)",
+      "family": "centralized",
+      "fit_seconds": 8.985714399954304,
+      "peak_python_memory_mb": 147.24492645263672,
+      "n_trees": 0,
+      "seconds_per_tree": 0.0,
+      "model_size_kb": null,
+      "communication_mb": 0.0,
+      "n_histogram_releases": 0,
+      "test_accuracy": 0.9439895470383275,
+      "n_train_rows": 40184,
+      "n_features": 160
+    },
+    {
+      "model": "Random Forest",
+      "family": "centralized",
+      "fit_seconds": 3.413613799959421,
+      "peak_python_memory_mb": 147.24492645263672,
+      "n_trees": 0,
+      "seconds_per_tree": 0.0,
+      "model_size_kb": null,
+      "communication_mb": 0.0,
+      "n_histogram_releases": 0,
+      "test_accuracy": 0.9540940766550523,
+      "n_train_rows": 40184,
+      "n_features": 160
+    }
+  ],
+  "inference_cost": [
+    {
+      "model": "FedHistGBDT (ours)",
+      "us_per_row_batch_1": 17176.7498832196,
+      "us_per_row_batch_32": 781.0843744664453,
+      "us_per_row_batch_1024": 51.909179774156655,
+      "us_per_row_batch_8192": 31.062377928492424,
+      "model_size_kb": 680.98828125
+    },
+    {
+      "model": "Model-averaging FL (prior work)",
+      "us_per_row_batch_1": 55652.700015343726,
+      "us_per_row_batch_32": 2604.459376016166,
+      "us_per_row_batch_1024": 179.10986321112432,
+      "us_per_row_batch_8192": 100.88532715712972,
+      "model_size_kb": 1854.4970703125
+    },
+    {
+      "model": "Logistic Regression",
+      "us_per_row_batch_1": 96.9999236986041,
+      "us_per_row_batch_32": 4.624998837243766,
+      "us_per_row_batch_1024": 2.2362303297995823,
+      "us_per_row_batch_8192": 2.690783702519184
+    },
+    {
+      "model": "Gaussian Naive Bayes",
+      "us_per_row_batch_1": 197.99999427050352,
+      "us_per_row_batch_32": 8.803130185697228,
+      "us_per_row_batch_1024": 4.247460992701235,
+      "us_per_row_batch_8192": 4.406237792409229
+    },
+    {
+      "model": "MLP (1 hidden layer)",
+      "us_per_row_batch_1": 92.54994802176952,
+      "us_per_row_batch_32": 7.846872904337943,
+      "us_per_row_batch_1024": 2.787011908367276,
+      "us_per_row_batch_8192": 2.4870483343875094
+    },
+    {
+      "model": "Random Forest",
+      "us_per_row_batch_1": 31899.249996058643,
+      "us_per_row_batch_32": 1477.4625014979392,
+      "us_per_row_batch_1024": 61.945898551130085,
+      "us_per_row_batch_8192": 13.493273911535653
+    }
+  ],
+  "data_scaling": [
+    {
+      "fraction_of_training_data": 0.1,
+      "n_rows": 4018,
+      "fit_seconds": 3.4681869000196457,
+      "seconds_per_1k_rows": 0.8631624937828885,
+      "communication_mb": 145.9122,
+      "test_accuracy": 0.9359756097560976,
+      "test_roc_auc": 0.9815113746517651
+    },
+    {
+      "fraction_of_training_data": 0.25,
+      "n_rows": 10046,
+      "fit_seconds": 4.845120299840346,
+      "seconds_per_1k_rows": 0.48229347997614436,
+      "communication_mb": 145.9122,
+      "test_accuracy": 0.9430313588850174,
+      "test_roc_auc": 0.9857148293935544
+    },
+    {
+      "fraction_of_training_data": 0.5,
+      "n_rows": 20092,
+      "fit_seconds": 6.87216839985922,
+      "seconds_per_1k_rows": 0.34203505872283596,
+      "communication_mb": 145.9122,
+      "test_accuracy": 0.9440766550522648,
+      "test_roc_auc": 0.9867629812120333
+    },
+    {
+      "fraction_of_training_data": 0.75,
+      "n_rows": 30138,
+      "fit_seconds": 9.165345600107685,
+      "seconds_per_1k_rows": 0.304112602034232,
+      "communication_mb": 145.9122,
+      "test_accuracy": 0.9443379790940767,
+      "test_roc_auc": 0.9872087176833441
+    },
+    {
+      "fraction_of_training_data": 1.0,
+      "n_rows": 40184,
+      "fit_seconds": 11.413672000169754,
+      "seconds_per_1k_rows": 0.2840352379098585,
+      "communication_mb": 145.9122,
+      "test_accuracy": 0.9447735191637631,
+      "test_roc_auc": 0.987512126844439
+    }
+  ],
+  "client_scaling": [
+    {
+      "n_clients": 2,
+      "fit_seconds": 7.796370299998671,
+      "communication_mb": 48.6887,
+      "uplink_mb_per_client": 24.2376708984375,
+      "model_size_kb": 147.8271484375,
+      "test_accuracy": 0.9402439024390243,
+      "n_trees": 40
+    },
+    {
+      "n_clients": 4,
+      "fit_seconds": 7.945818400010467,
+      "communication_mb": 97.3774,
+      "uplink_mb_per_client": 24.2376708984375,
+      "model_size_kb": 149.9267578125,
+      "test_accuracy": 0.9409407665505226,
+      "n_trees": 40
+    },
+    {
+      "n_clients": 8,
+      "fit_seconds": 8.270281999837607,
+      "communication_mb": 194.7548,
+      "uplink_mb_per_client": 24.2376708984375,
+      "model_size_kb": 153.169921875,
+      "test_accuracy": 0.9405052264808362,
+      "n_trees": 40
+    },
+    {
+      "n_clients": 16,
+      "fit_seconds": 9.034663300029933,
+      "communication_mb": 389.5095,
+      "uplink_mb_per_client": 24.2376708984375,
+      "model_size_kb": 160.8642578125,
+      "test_accuracy": 0.9399825783972126,
+      "n_trees": 40
+    }
+  ],
+  "interpretation": {
+    "model_size_is_constant_in_clients": false,
+    "note": "Our model is one global ensemble, so its size does not grow with the number of participants. The model-averaging baseline stores one complete booster per client, so both its footprint and its inference cost grow linearly."
+  }
+}

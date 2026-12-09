@@ -1,0 +1,220 @@
+{
+  "profile": "standard",
+  "started_at": "2026-08-06 17:29:47",
+  "total_seconds": 6121.99,
+  "environment": {
+    "python": "3.10.11",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+    "packages": {
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "matplotlib": "3.10.9",
+      "scipy": "1.15.3",
+      "sklearn": "1.7.2",
+      "lightgbm": "4.7.0",
+      "xgboost": "2.1.4",
+      "streamlit": "1.61.1",
+      "plotly": "6.9.0"
+    }
+  },
+  "config": {
+    "data": {
+      "csv_name": "dataset_small.csv",
+      "target_column": "phishing",
+      "sentinel_to_nan": true,
+      "drop_duplicates": true,
+      "missing_indicator_threshold": 0.2,
+      "add_engineered_features": true,
+      "train_frac": 0.7,
+      "calib_frac": 0.1,
+      "test_frac": 0.2,
+      "split_seed": 20260805
+    },
+    "partition": {
+      "scheme": "dirichlet",
+      "n_clients": 4,
+      "alpha": 0.5,
+      "natural_feature": "asn_ip",
+      "min_client_samples": 200,
+      "seed": 7
+    },
+    "model": {
+      "n_rounds": 200,
+      "learning_rate": 0.1,
+      "max_leaves": 31,
+      "max_depth": 8,
+      "min_child_weight": 0.001,
+      "min_samples_leaf": 20,
+      "lambda_l2": 1.0,
+      "gamma": 0.0,
+      "max_bins": 64,
+      "feature_fraction": 0.5,
+      "quantize_bits": 16,
+      "sibling_subtraction": true,
+      "early_stopping_rounds": 30,
+      "seed": 0
+    },
+    "privacy": {
+      "enabled": false,
+      "noise_multiplier": 0.0,
+      "grad_clip": 1.0,
+      "hess_clip": 0.25,
+      "delta": 1e-05,
+      "secure_aggregation": true
+    },
+    "conformal": {
+      "target_fpr": 0.01,
+      "target_fnr": 0.01,
+      "sweep": [
+        0.001,
+        0.005,
+        0.01,
+        0.02,
+        0.05,
+        0.1
+      ]
+    },
+    "experiment": {
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dirichlet_alphas": [
+        0.05,
+        0.1,
+        0.5,
+        1.0,
+        100.0
+      ],
+      "client_counts": [
+        2,
+        4,
+        8,
+        16
+      ],
+      "dp_noise_multipliers": [
+        0.0,
+        0.5,
+        1.0,
+        2.0,
+        4.0,
+        8.0,
+        16.0,
+        32.0,
+        64.0
+      ],
+      "feature_fractions": [
+        0.15,
+        0.25,
+        0.5,
+        1.0
+      ],
+      "quantize_bit_grid": [
+        0,
+        16,
+        8
+      ],
+      "bootstrap_iters": 2000
+    },
+    "runtime": {
+      "profile": "standard",
+      "resume": true,
+      "save_figures_pdf": true,
+      "figure_dpi": 320,
+      "verbose": true,
+      "skip_optional_baselines": false
+    }
+  },
+  "stages": [
+    {
+      "stage": "dataset",
+      "status": "ok",
+      "seconds": 0.85,
+      "detail": {
+        "rows": 57405,
+        "features": 160
+      }
+    },
+    {
+      "stage": "exp01_main",
+      "status": "ok",
+      "seconds": 1336.33,
+      "detail": {
+        "description": "Main comparison and significance testing"
+      }
+    },
+    {
+      "stage": "exp02_noniid",
+      "status": "ok",
+      "seconds": 1710.97,
+      "detail": {
+        "description": "Non-IID robustness and client scaling"
+      }
+    },
+    {
+      "stage": "exp03_cost_tiers",
+      "status": "ok",
+      "seconds": 276.34,
+      "detail": {
+        "description": "Feature cost tiers and deployment frontier"
+      }
+    },
+    {
+      "stage": "exp04_privacy",
+      "status": "ok",
+      "seconds": 242.51,
+      "detail": {
+        "description": "Privacy/utility and membership inference"
+      }
+    },
+    {
+      "stage": "exp05_ablation",
+      "status": "ok",
+      "seconds": 1636.11,
+      "detail": {
+        "description": "Component ablation study"
+      }
+    },
+    {
+      "stage": "exp06_convergence",
+      "status": "ok",
+      "seconds": 733.63,
+      "detail": {
+        "description": "Convergence and communication efficiency"
+      }
+    },
+    {
+      "stage": "exp07_efficiency",
+      "status": "ok",
+      "seconds": 177.22,
+      "detail": {
+        "description": "Computational efficiency and scalability"
+      }
+    },
+    {
+      "stage": "figures",
+      "status": "ok",
+      "seconds": 7.94,
+      "detail": {
+        "generated": 14,
+        "skipped": 2
+      }
+    },
+    {
+      "stage": "tables",
+      "status": "ok",
+      "seconds": 0.04,
+      "detail": {
+        "generated": 9
+      }
+    }
+  ],
+  "n_succeeded": 10,
+  "n_failed": 0,
+  "n_skipped": 0
+}

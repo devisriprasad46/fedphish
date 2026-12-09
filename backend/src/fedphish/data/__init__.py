@@ -1,0 +1,81 @@
+"""Data layer: loading, cleaning, feature engineering, splitting, partitioning."""
+
+from fedphish.data.engineering import (
+    ENGINEERED_FEATURES,
+    FEATURE_DOCS,
+    add_engineered_features,
+    feature_documentation,
+)
+from fedphish.data.feature_tiers import (
+    EXTERNAL_FEATURES,
+    NETWORK_FEATURES,
+    TIER_DEPLOYABLE_IN_BROWSER,
+    TIER_EXTERNAL,
+    TIER_LABELS,
+    TIER_LATENCY_MS,
+    TIER_LEXICAL,
+    TIER_NAMES,
+    TIER_NETWORK,
+    assign_tier,
+    budget_latency_ms,
+    columns_within_budget,
+    summary_rows,
+    tier_counts,
+    tier_map,
+    validate_coverage,
+)
+from fedphish.data.partition import SCHEMES, Partition, partition_indices
+from fedphish.data.preprocess import (
+    SENTINEL,
+    DatasetBundle,
+    build_dataset,
+    load_raw,
+    median_impute,
+)
+from fedphish.data.splits import SplitBundle, make_splits, stratified_three_way
+from fedphish.data.url_features import (
+    build_serving_row,
+    coverage_report,
+    extract,
+    extract_frame,
+    tier0_feature_names,
+)
+
+__all__ = [
+    "ENGINEERED_FEATURES",
+    "EXTERNAL_FEATURES",
+    "FEATURE_DOCS",
+    "NETWORK_FEATURES",
+    "SCHEMES",
+    "SENTINEL",
+    "DatasetBundle",
+    "Partition",
+    "SplitBundle",
+    "TIER_DEPLOYABLE_IN_BROWSER",
+    "TIER_EXTERNAL",
+    "TIER_LABELS",
+    "TIER_LATENCY_MS",
+    "TIER_LEXICAL",
+    "TIER_NAMES",
+    "TIER_NETWORK",
+    "add_engineered_features",
+    "assign_tier",
+    "budget_latency_ms",
+    "build_dataset",
+    "build_serving_row",
+    "columns_within_budget",
+    "coverage_report",
+    "extract",
+    "extract_frame",
+    "feature_documentation",
+    "load_raw",
+    "make_splits",
+    "median_impute",
+    "partition_indices",
+    "stratified_three_way",
+    "summary_rows",
+    "tier0_feature_names",
+    "tier_counts",
+    "tier_map",
+    "validate_coverage",
+]
